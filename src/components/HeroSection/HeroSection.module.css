@@ -1,0 +1,298 @@
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  /* ==========================
+     LIGHT CONTAINER
+  ========================== */
+  
+  .lightContainer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  /* ==========================
+     LIGHT SOURCE (TOP CENTER)
+  ========================== */
+  
+  .lightContainer::before {
+    content: "";
+    position: absolute;
+  
+    width: 1200px;
+    height: 600px;
+
+    border-radius:50%;
+  
+    top: -450px;
+    left: 50%;
+  
+    transform: translateX(-50%);
+  
+    background: radial-gradient(
+      ellipse,
+      rgba(255,255,255,.9) 0%,
+      rgba(255,255,255,.4) 25%,
+      rgba(255,255,255,.12) 55%,
+      transparent 80%
+    );
+  
+    filter: blur(50px);
+  
+    animation: glowFloat 5s ease-in-out infinite alternate;
+  }
+  
+  /* ==========================
+     SHARED RAY STYLE
+  ========================== */
+  
+  .ray1,
+  .ray2,
+  .ray3,
+  .ray4,
+  .ray5,
+  .ray6,
+  .ray7,
+  .ray8,
+  .ray9 {
+    position: absolute;
+
+  top: -70%;
+  left: 40%;
+
+  height: 140vh;
+
+  transform-origin: top center;
+
+  border-radius: 999px;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.235) 0%,
+    rgba(255,255,255,0.12) 25%,
+    rgba(255,255,255,0.06) 45%,
+    rgba(255,255,255,0.02) 65%,
+    transparent 100%
+  );
+
+  filter:
+    blur(100px)
+    drop-shadow(0 0 40px rgba(255,255,255,0.2));
+  
+  backdrop-filter: blur(10px);
+
+  mix-blend-mode: screen;
+
+  opacity: .8;
+  }
+  
+  /* ==========================
+     LEFT SIDE RAYS
+  ========================== */
+
+  .ray1 {
+    width: 220px;
+    opacity: .35;
+    transform: rotate(-18deg);
+    animation: ray1Move 2s ease-in-out infinite alternate;
+  }
+  
+  .ray2 {
+    width: 300px;
+    opacity: .45;
+    transform: rotate(-8deg);
+    animation: ray2Move 4s ease-in-out infinite alternate;
+  }
+  
+  .ray3 {
+    width: 420px; 
+    opacity: .55;
+    transform: rotate(0deg);
+    animation: ray3Move 10s ease-in-out infinite alternate;
+  }
+  
+  .ray4 {
+    width: 300px;
+    opacity: .7;
+    transform: rotate(8deg); 
+    animation: ray4Move 6s ease-in-out infinite alternate;
+  }
+  
+  /* ==========================
+     CENTER RAY
+  ========================== */
+  
+  .ray5 {
+    width: 220px;
+    opacity: .85;
+    transform: rotate(18deg);
+    animation: ray5Move 8s ease-in-out infinite alternate;
+  }
+  
+  /* ==========================
+     RIGHT SIDE RAYS
+  ========================== */
+  
+  .ray6 {
+    width: 340px; 
+    opacity: .7;
+    transform: rotate(10deg);
+    animation: ray6Move 10s ease-in-out infinite alternate;
+  }
+  
+  .ray7 {
+    width: 280px;
+    opacity: .55;
+    transform: rotate(20deg);
+    animation: ray7Move 12s ease-in-out infinite alternate;
+  }
+  
+  .ray8 {
+    width: 220px;
+    opacity: .45;
+    transform: rotate(30deg);
+    animation: ray8Move 14s ease-in-out infinite alternate;
+  }
+  
+  .ray9 {
+    width: 180px; 
+    opacity: .35;
+    transform: rotate(40deg);
+    animation: ray9Move 16s ease-in-out infinite alternate;
+  }
+  
+  /* ==========================
+     ATMOSPHERIC HAZE
+  ========================== */
+  
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  
+    background:
+      radial-gradient(
+        circle at 50% 0%,
+        rgba(255,255,255,.08),
+        transparent 60%
+      );
+  
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  
+  /* ==========================
+     RAY ANIMATIONS
+  ========================== */
+  
+  @keyframes ray1Move {
+    to { transform: rotate(-45deg); }
+  }
+  
+  @keyframes ray2Move {
+    to { transform: rotate(-35deg); }
+  }
+  
+  @keyframes ray3Move {
+    to { transform: rotate(-25deg); }
+  }
+  
+  @keyframes ray4Move {
+    to { transform: rotate(-15deg); }
+  }
+  
+  @keyframes ray5Move {
+    to { transform: rotate(3deg); }
+  }
+  
+  @keyframes ray6Move {
+    to { transform: rotate(15deg); }
+  }
+  
+  @keyframes ray7Move {
+    to { transform: rotate(25deg); }
+  }
+  
+  @keyframes ray8Move {
+    to { transform: rotate(35deg); }
+  }
+  
+  @keyframes ray9Move {
+    to { transform: rotate(45deg); }
+  }
+  
+  /* ==========================
+     GLOW FLOAT
+  ========================== */
+  
+  @keyframes glowFloat {
+    from {
+      transform: translateX(-50%) translateY(0px) scale(1);
+    }
+  
+    to {
+      transform: translateX(-50%) translateY(25px) scale(1.08);
+    }
+  }
+
+  /* PLUS SIGNS */
+  /* ==========================
+   PLUS GRID
+========================== */
+
+.plusGrid {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+
+  display: flex;
+  justify-content: space-between;
+
+  padding: 80px 40px;
+}
+
+.plusColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.plus {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 3rem;
+  line-height: 1;
+  user-select: none;
+  font-weight: 100;
+  font-family: 'Smooch Sans';
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .plusGrid {
+    padding: 70px 30px;
+  }
+
+  .plus {
+    font-size: 1.6rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .plusGrid {
+    padding: 60px 20px;
+  }
+
+  .plus {
+    font-size: 1.2rem;
+  }
+}
