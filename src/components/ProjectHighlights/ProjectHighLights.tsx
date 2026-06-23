@@ -1,10 +1,13 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef} from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+// import {useState} from 'react'
 
 import projectCard1 from "../../assets/images/proj1 (1).png";
 import projectCard2 from "../../assets/images/proj1 (2).png";
 import projectVideo from "../../assets/images/projVideo.mp4";
+
+// import SmoothCursor from "../../animations/SmoothCursor";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,7 +35,17 @@ const projects = [
   },
 ];
 
-export default function ProjectHighLights() {
+interface ProjectHighlightsProps {
+  setVisitMode: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+export default function ProjectHighLights({
+  setVisitMode,
+}: ProjectHighlightsProps) {
+
+  // const [showCursor, setShowCursor] = useState(false);
+  // console.log(setVisitMode);
+
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -80,9 +93,14 @@ export default function ProjectHighLights() {
   }, []);
 
   return (
+    <>
+    {/* <SmoothCursor /> */}
+    {/* {showCursor && <SmoothCursor visitMode />} */}
     <section
       ref={sectionRef}
       className="relative h-screen w-screen overflow-hidden bg-black"
+      onMouseEnter={() => setVisitMode(true)}
+      onMouseLeave={() => setVisitMode(false)}
     >
       {projects.map((project, index) => (
         <div
@@ -140,5 +158,9 @@ export default function ProjectHighLights() {
         </div>
       ))}
     </section>
+   </>
   );
+  console.log("setVisitMode =", setVisitMode);
 }
+
+// export default ProjectHighLights;

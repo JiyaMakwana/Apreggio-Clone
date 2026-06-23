@@ -17,7 +17,7 @@ export default function HeroSection() {
   useEffect(() => {
     const section = sectionRef.current;
     const brand = brandRef.current;
-    console.log(brand,"Brand .....");
+    // console.log(brand,"Brand .....");
     
     const heroSpot = heroSpotRef.current;
     if (!section || !brand || !heroSpot) return;
@@ -30,10 +30,10 @@ export default function HeroSection() {
       gsap.set(brand, { clearProps: 'all' });
 
       const navBox = brand.getBoundingClientRect();
-      console.log(navBox,"NavBox");
+      // console.log(navBox,"NavBox");
       
       const heroBox = heroSpot.getBoundingClientRect();
-      console.log(heroBox,"heroBox")
+      // console.log(heroBox,"heroBox")
       const bigScale = heroBox.height / navBox.height;
       const dx = (heroBox.left + heroBox.width / 2) - (navBox.left + navBox.width / 2);
       const dy = (heroBox.top + heroBox.height / 2) - (navBox.top + navBox.height / 2);

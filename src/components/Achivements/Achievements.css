@@ -1,0 +1,59 @@
+.pacman {
+  position: relative;
+  width: 70px;
+  height: 70px;
+}
+
+.pacman-top,
+.pacman-bottom {
+  position: absolute;
+  left: 0;
+
+  width: 70px;
+  height: 35px;
+
+  background: #ff4400;
+  z-index: 1;
+}
+
+.pacman-top {
+  top: 0;
+  border-radius: 70px 70px 0 0;
+  transform-origin: bottom center;
+  animation: mouthTop 0.5s infinite ease-in-out;
+}
+
+.pacman-bottom {
+  top: 35px;
+  border-radius: 0 0 70px 70px;
+  transform-origin: top center;
+  animation: mouthBottom 0.5s infinite ease-in-out;
+}
+
+@keyframes mouthTop {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-40deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes mouthBottom {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(40deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
