@@ -95,7 +95,7 @@ export default function AchievementSection() {
   }, []);
     
   return (
-    <section className="bg-black min-h-screen text-white px-6 md:px-12 lg:px-16 py-24">
+    <section className="bg-black min-h-screen text-white px-6 md:px-12 lg:px-16 py-1">
       <div className="max-w-[1800px] mx-auto">
 
         {/* Heading */}
